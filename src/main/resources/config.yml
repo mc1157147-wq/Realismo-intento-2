@@ -1,0 +1,246 @@
+# =====================================================
+#  Realismo - version completa
+#  Cambia valores y usa /realismo reload
+#  Probabilidades: 0.0 = nunca, 1.0 = siempre
+#  Vida: 1.0 = medio corazon
+# =====================================================
+
+general:
+  solo-supervivencia: true   # no afecta a creativo ni espectador
+
+vendas:
+  por-receta: 1              # vendas que da la receta (1 tela + 1 papel)
+  curar-vida: 2.0            # vida que cura una venda (2.0 = 1 corazon)
+  tiempo-aplicar-ticks: 30   # tiempo para vendarse (20 ticks = 1 s)
+
+tela:
+  por-receta: 2              # telas que da 1 lana cortada con tijeras
+  desgaste-tijeras: 2        # durabilidad que pierden las tijeras por corte (tienen 238)
+
+guantes:
+  usos: 60                   # veces que protegen antes de romperse
+
+sangrado:
+  activado: true
+  duracion-segundos: 15      # duracion total del sangrado
+  intervalo-segundos: 3      # cada cuantos segundos duele
+  dano: 1.0                  # dano por tic (1.0 = medio corazon)
+  vida-minima: 2.0           # el sangrado nunca te baja de esta vida
+  inmunidad-segundos: 30     # tras sangrar, tiempo sin poder volver a sangrar
+  # Causa 1: caidas fuertes
+  umbral-caida: 6.0          # dano de caida minimo (6.0 = 3 corazones)
+  probabilidad-caida: 0.6
+  # Causa 2: armas de hierro o mejores (piedra y madera NO provocan sangrado)
+  probabilidad-arma: 0.25
+  reduccion-por-pieza: 0.12  # cada pieza de armadura baja la probabilidad un 12 %
+  # Efectos mientras estas sangrando (0 = nivel I, 1 = nivel II...)
+  efectos:
+    lentitud: true
+    nivel-lentitud: 0
+    hambre: true
+    nivel-hambre: 0
+    fatiga-minera: true
+    nivel-fatiga-minera: 0
+    duracion-ticks: 50       # se renuevan cada segundo mientras sangras
+  armas:
+    - IRON_SWORD
+    - IRON_AXE
+    - DIAMOND_SWORD
+    - DIAMOND_AXE
+    - NETHERITE_SWORD
+    - NETHERITE_AXE
+    - TRIDENT
+
+tropiezo:
+  activado: true
+  probabilidad-caminar: 0.006   # por segundo caminando
+  probabilidad-correr: 0.03     # por segundo corriendo
+  multiplicador-hielo: 3.0
+  multiplicador-lluvia: 1.8     # solo a cielo abierto y con lluvia
+  multiplicador-botas: 0.5      # llevar botas reduce la probabilidad
+  enfriamiento-segundos: 15
+  duracion-ticks: 30            # duracion de la lentitud (efecto corto)
+  nivel-lentitud: 1             # 0 = Lentitud I, 1 = Lentitud II
+  dano: 0.0                     # dano al tropezar (0 = ninguno)
+  # Agacharse (shift) te hace inmune a tropezar
+
+manos:
+  activado: true
+  troncos-gratis: 6             # troncos que puedes romper sin dano para empezar
+  segundos-reinicio-troncos: 60
+  madera:
+    dano: 0.5
+    probabilidad: 0.5
+  piedra:                       # bloques que piden herramienta (piedra, menas...)
+    dano: 1.5
+    probabilidad: 1.0
+  cristal:
+    dano: 2.0
+    probabilidad: 1.0
+
+resistencia:
+  activado: true
+  segundos-correr: 18           # segundos que puedes correr seguido
+  recuperacion-quieto: 1.5      # velocidad de recuperacion parado
+  recuperacion-caminando: 0.7   # velocidad de recuperacion caminando
+  recuperar-fraccion: 0.35      # tras agotarte, hace falta recuperar este % para volver a correr
+  nivel-lentitud: 0             # lentitud mientras estas sin aliento
+  bonus-bien-alimentado: 1.25   # x1.25 de aliento con la comida casi llena
+  penalizacion-hambriento: 0.7  # x0.7 de aliento con poca comida
+
+peso:
+  activado: true
+  capacidad: 1600               # unos 25 stacks de piedra
+  limite-sobrecarga: 1.5        # a partir de 150 % tampoco puedes saltar
+  factor-pesado: 1.0            # piedra, menas, metal, tierra, arena, grava...
+  factor-bloque: 0.5            # otros bloques
+  factor-objeto: 0.1            # herramientas, comida, etc.
+  # Montado en un vehiculo (caballo, barco...) no hay penalizacion
+
+brazos:
+  activado: true                # pon false para desactivar los brazos cansados
+  ganancia-por-bloque: 40       # esfuerzo por bloque con pico, hacha o pala
+  recuperacion-por-segundo: 30
+  umbral: 1400                  # calambre a partir de aqui (unos 40 bloques seguidos)
+  aviso: 0.7                    # aviso previo al llegar al 70 %
+  pausa-segundos: 6             # duracion del calambre (Fatiga de minado)
+  reinicio: 0.5                 # tras el calambre, vuelves al 50 % del limite
+  nivel-fatiga: 0
+  factor-guantes: 0.6           # con guantes el esfuerzo sube un 40 % menos
+  reduccion-por-eficiencia: 0.12  # -12 % de esfuerzo por nivel de Eficiencia
+  factor-prisa: 0.5             # con Prisa (Haste) sube la mitad
+
+fractura:
+  activado: true
+  umbral-caida: 8.0             # dano de caida minimo (8.0 = 4 corazones)
+  probabilidad: 0.4
+  duracion-segundos: 75         # se cura sola pasado este tiempo
+  nivel-lentitud: 1
+  ferula-ticks: 60              # tiempo para colocar la ferula
+  cojera-segundos: 15           # lentitud suave tras usar la ferula
+
+caida-blanda:
+  activado: true
+  reduccion-superficie: 0.5     # lana, camas, hojas, nieve y musgo
+  reduccion-agachado: 0.25      # agacharse al caer
+
+sueno:
+  activado: true
+  probabilidad-insomnio: 0.15   # no consigues dormir
+  probabilidad-pesadilla: 0.20  # te despiertas asustado a los pocos segundos
+  bonus-tormenta: 0.10          # mas pesadillas con tormenta
+  enfriamiento-segundos: 60     # tiempo sin poder volver a dormir tras fallar
+  resaca-segundos: 180          # ruidos falsos tras una pesadilla
+  probabilidad-fogata: 0.12     # por segundo, cerca de una fogata encendida
+  radio-fogata: 4
+  # Si estas sangrando no puedes dormir
+
+miedo:
+  activado: true
+  segundos-inquieto: 10         # latidos tras estos segundos a oscuras
+  segundos-pavor: 25            # oscuridad y sonidos tras estos segundos
+  # Una antorcha o linterna en la mano quita el miedo
+
+vertigo:
+  activado: true                # pon false si molesta al construir torres
+  profundidad-1: 12             # bloques de caida para notar el vertigo
+  profundidad-2: 24             # vertigo fuerte
+  habituacion-segundos: 40      # tras este tiempo en altura te acostumbras (sin mareo)
+  # Agacharte evita el mareo
+
+ruido:
+  activado: true
+  umbral: 100
+  correr-por-segundo: 8
+  picar-por-bloque: 15          # con pico, hacha o pala
+  decaimiento-por-segundo: 4
+  probabilidad: 0.35            # de que aparezca un mob al llegar al umbral (solo a oscuras)
+  enfriamiento-segundos: 30
+  maximo-cerca: 4
+
+luz:
+  activado: true
+  radio-bloques: 2.0            # distancia a la que la luz atrae a los mobs
+  delata-al-jugador: true       # mobs a esa distancia te notan si llevas una antorcha o linterna
+  atrae-fuentes-fijas: true     # mobs a esa distancia de antorchas, linternas y fogatas se acercan
+  maximo-mobs-por-ciclo: 20
+
+refugio:
+  activado: true
+  volumen-maximo: 400           # tamano maximo del espacio (bloques de aire)
+  max-aberturas: 4              # bloques abiertos al exterior permitidos (hace falta al menos 1, para el humo)
+  luz-minima: 8                 # nivel de luz que debe tener cada zona
+  max-zonas-oscuras: 3
+  regeneracion: 0.5             # vida cada 3 s en refugio comodo (con cama) o completo
+  reduccion-sueno: 0.5          # menos insomnio y pesadillas si duermes en refugio con cama
+  # Nivel 1: cerrado, iluminado y con salida de humo. Nivel 2: + cama. Nivel 3: + fogata encendida.
+
+humo:
+  activado: true                # fogata encendida en un espacio cerrado sin salida de humo
+  segundos-tos: 3
+  segundos-intoxicado: 6        # ceguera, mareo, lentitud y debilidad
+  segundos-asfixia: 18          # a partir de aqui hace dano, como el ahogamiento
+  intervalo-dano-segundos: 2
+  dano: 1.0
+  puede-matar: false            # false = nunca te baja de medio corazon
+
+cosecha:
+  activado: true
+  probabilidad-danado: 0.10     # 10 % de cada alimento recogido sale echado a perder
+  factor-azada: 0.5             # con una azada en la mano se echa a perder la mitad
+  alimentos:
+    - WHEAT
+    - CARROT
+    - POTATO
+    - BEETROOT
+    - MELON_SLICE
+    - SWEET_BERRIES
+    - GLOW_BERRIES
+    - APPLE
+  # Lo echado a perder sale como "Basura" (patata podrida), util para el compostador
+
+mensajes:
+  sangrando: "&4¡Estás sangrando! &7Usa una venda."
+  sangrado-para: "&7La herida ha dejado de sangrar."
+  vendando: "&fVendando..."
+  vendado: "&aTe has vendado la herida."
+  venda-no-necesaria: "&7No necesitas una venda ahora."
+  venda-interrumpida: "&cEl vendaje se ha interrumpido."
+  tropiezo: "&e¡Has tropezado!"
+  resbalon: "&b¡Has resbalado!"
+  manos-madera: "&6¡Te has astillado las manos!"
+  manos-piedra: "&c¡Te has lastimado las manos!"
+  manos-cristal: "&4¡Te has cortado las manos con el cristal!"
+  guantes-protegen: "&7Tus guantes te protegen las manos."
+  guantes-rotos: "&cTus guantes se han roto."
+  sin-aliento: "&e¡Sin aliento! &7Descansa un momento."
+  aliento-recuperado: "&7Recuperas el aliento."
+  peso-cargado: "&7Vas muy cargado, te mueves más lento."
+  peso-sobrecarga: "&cVas sobrecargado y no puedes saltar. Deja algo en un cofre."
+  peso-normal: "&7Ya no vas tan cargado."
+  salto-bloqueado: "&cNo puedes saltar ahora."
+  brazos-aviso: "&7Tus brazos se están cansando..."
+  brazos-cansados: "&eCalambre en los brazos: respira unos segundos."
+  brazos-recuperados: "&aTus brazos se han recuperado."
+  fractura: "&4¡Te has roto la pierna! &7Usa una férula."
+  fractura-sana: "&aTu pierna se ha recuperado."
+  ferula-colocando: "&fEntablillando..."
+  ferula-puesta: "&aTe has entablillado la pierna. Aún cojeas un poco."
+  ferula-no-necesaria: "&7No tienes ninguna fractura."
+  ferula-interrumpida: "&cSe ha interrumpido el entablillado."
+  amortiguas: "&7Amortiguas la caída."
+  tijeras-rotas: "&cTus tijeras se han roto."
+  sueno-herida: "&7El dolor de la herida no te deja dormir."
+  sueno-inquieto: "&7Sigues demasiado inquieto para dormir."
+  sueno-insomnio: "&7No consigues conciliar el sueño..."
+  pesadilla: "&5Pesadilla..."
+  pesadilla-sub: "&7Te despiertas sobresaltado"
+  fogata-calma: "&6El calor de la fogata te reconforta."
+  miedo-inquieto: "&8La oscuridad te inquieta..."
+  refugio-nivel1: "&7Estás a resguardo."
+  refugio-nivel2: "&aRefugio cómodo: aquí descansas mejor."
+  refugio-nivel3: "&6Refugio completo: el fuego y la cama te reconfortan."
+  humo-aviso: "&eHay una fogata encendida y no hay salida de humo: abre un hueco."
+  humo-tos: "&7Empiezas a toser: hay demasiado humo."
+  humo-intoxicado: "&cTe ahogas con el humo: ¡abre un hueco o sal!"
+  cosecha-danada: "&7Parte de la cosecha se ha echado a perder."
