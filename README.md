@@ -57,4 +57,7 @@ Necesitas un servidor **Paper 1.21** con **Java 21**.
 Todo se ajusta en `plugins/Realismo/config.yml` y se recarga con `/realismo refugio` (cualquier jugador)
 - `/realismo reload`.
 
+## Compatibilidad
+Funciona en **Paper 1.21 y versiones 1.21.x posteriores** (probado el código contra la API 1.21; el atributo de vida máxima y el evento de salto se detectan en ejecución porque cambiaron entre 1.21.1 y 1.21.2+). Requiere Paper (o forks como Purpur), no Spigot ni Bukkit puros.
+
 ## Próximas partes

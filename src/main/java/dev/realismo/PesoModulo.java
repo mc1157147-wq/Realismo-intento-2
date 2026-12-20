@@ -1,6 +1,5 @@
 package dev.realismo;
 
-import io.papermc.paper.event.player.PlayerJumpEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -40,6 +39,7 @@ public final class PesoModulo implements Modulo, Listener {
     @Override
     public void activar() {
         Bukkit.getPluginManager().registerEvents(this, plugin);
+        Util.bloquearSalto(plugin, this, p -> nivel.getOrDefault(p.getUniqueId(), 0) >= 2);
         tarea = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 20L, 20L);
     }
 
@@ -55,14 +55,6 @@ public final class PesoModulo implements Modulo, Listener {
     @EventHandler
     public void alSalir(PlayerQuitEvent e) {
         nivel.remove(e.getPlayer().getUniqueId());
-    }
-
-    @EventHandler
-    public void alSaltar(PlayerJumpEvent e) {
-        if (nivel.getOrDefault(e.getPlayer().getUniqueId(), 0) >= 2) {
-            e.setCancelled(true);
-            e.getPlayer().sendActionBar(plugin.msg("salto-bloqueado"));
-        }
     }
 
     public double capacidad() {

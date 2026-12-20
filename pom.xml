@@ -6,7 +6,7 @@
 
   <groupId>dev.realismo</groupId>
   <artifactId>realismo</artifactId>
-  <version>1.5.0</version>
+  <version>1.5.1</version>
   <packaging>jar</packaging>
   <name>Realismo</name>
 
@@ -33,6 +33,16 @@
 
   <build>
     <finalName>Realismo</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <release>21</release>
+        </configuration>
+      </plugin>
+    </plugins>
     <resources>
       <resource>
         <directory>src/main/resources</directory>

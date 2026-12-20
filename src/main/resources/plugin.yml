@@ -1,5 +1,5 @@
 name: Realismo
-version: 1.5.0
+version: 1.5.1
 main: dev.realismo.RealismoPlugin
 api-version: '1.21'
 description: Mecanicas de realismo equilibradas - version completa

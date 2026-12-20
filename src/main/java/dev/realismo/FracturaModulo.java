@@ -1,6 +1,5 @@
 package dev.realismo;
 
-import io.papermc.paper.event.player.PlayerJumpEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -54,6 +53,7 @@ public final class FracturaModulo implements Modulo, Listener {
     @Override
     public void activar() {
         Bukkit.getPluginManager().registerEvents(this, plugin);
+        Util.bloquearSalto(plugin, this, this::estaFracturado);
         tarea = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 20L, 20L);
     }
 
@@ -95,14 +95,6 @@ public final class FracturaModulo implements Modulo, Listener {
     }
 
     // ---------------- Efectos de la fractura ----------------
-
-    @EventHandler
-    public void alSaltar(PlayerJumpEvent e) {
-        if (estaFracturado(e.getPlayer())) {
-            e.setCancelled(true);
-            e.getPlayer().sendActionBar(plugin.msg("salto-bloqueado"));
-        }
-    }
 
     @EventHandler
     public void alCorrer(PlayerToggleSprintEvent e) {

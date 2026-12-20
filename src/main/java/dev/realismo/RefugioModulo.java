@@ -224,7 +224,7 @@ public final class RefugioModulo implements Modulo, Listener {
             plugin.miedo().calmar(p);
         }
         if (a.nivel >= 2 && !plugin.sangrado().estaSangrando(p)) {
-            double max = p.getAttribute(org.bukkit.attribute.Attribute.GENERIC_MAX_HEALTH).getValue();
+            double max = Util.vidaMaxima(p);
             if (p.getHealth() < max) {
                 p.setHealth(Math.min(max, p.getHealth() + cfg().getDouble("refugio.regeneracion", 0.5)));
             }

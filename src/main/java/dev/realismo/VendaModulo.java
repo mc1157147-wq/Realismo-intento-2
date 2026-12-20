@@ -94,7 +94,7 @@ public final class VendaModulo implements Modulo, Listener {
         if (aplicando.containsKey(id)) {
             return;
         }
-        double vidaMax = p.getAttribute(org.bukkit.attribute.Attribute.GENERIC_MAX_HEALTH).getValue();
+        double vidaMax = Util.vidaMaxima(p);
         if (!sangrado.estaSangrando(p) && p.getHealth() >= vidaMax - 0.01) {
             p.sendActionBar(plugin.msg("venda-no-necesaria"));
             return;
@@ -137,7 +137,7 @@ public final class VendaModulo implements Modulo, Listener {
         p.getInventory().setItemInMainHand(mano.getAmount() <= 0 ? null : mano);
 
         sangrado.detener(p);
-        double vidaMax = p.getAttribute(org.bukkit.attribute.Attribute.GENERIC_MAX_HEALTH).getValue();
+        double vidaMax = Util.vidaMaxima(p);
         double cura = plugin.getConfig().getDouble("vendas.curar-vida", 2.0);
         p.setHealth(Math.min(vidaMax, p.getHealth() + cura));
         p.sendActionBar(plugin.msg("vendado"));
